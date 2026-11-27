@@ -140,6 +140,23 @@ sections:
       github: https://github.com/mrajabinasab
       scholar: https://scholar.google.com/citations?user=KR3F634AAAAJ
       linkedin: https://www.linkedin.com/in/muhammad-rajabinasab/
+  - name: Federico Torrielli
+    role: Postdoc
+    section: Postdocs & research staff
+    affiliation: University of Southern Denmark (SDU)
+    email: torrielli@imada.sdu.dk
+    image: /assets/images/people/federico.webp
+    bio: 'I work primarily on AI safety. My main research interests include AI alignment, human-GenAI interaction, and mechanistic interpretability.
+
+      My goal is to understand how humans can collaborate effectively with AI systems, which requires first understanding how those systems actually work.'
+    areas:
+    - AI Safety
+    - Mechanistic Interpretability
+    - Human-AI Interaction
+    links:
+      github: https://github.com/federicotorrielli
+      scholar: https://scholar.google.com/citations?user=E9s2cKAAAAAJ
+      linkedin: https://www.linkedin.com/in/federico-torrielli/
 - title: PhD students
   members:
   - name: Gianluca Barmina
@@ -411,20 +428,3 @@ sections:
     email: ''
     affiliation: University of Southern Denmark (SDU)
     bio: ''
-  - name: Federico Torrielli
-    role: Guest PhD
-    section: Visiting researchers & collaborators
-    affiliation: University of Turin, Italy (UniTO)
-    email: federico.torrielli@unito.it
-    image: /assets/images/people/federico.webp
-    bio: 'I work primarily on AI safety. My main research interests include AI alignment, human-GenAI interaction, and mechanistic interpretability.
-
-      My goal is to understand how humans can collaborate effectively with AI systems, which requires first understanding how those systems actually work.'
-    areas:
-    - AI Safety
-    - Mechanistic Interpretability
-    - Human-AI Interaction
-    links:
-      github: https://github.com/federicotorrielli
-      scholar: https://scholar.google.com/citations?user=E9s2cKAAAAAJ
-      linkedin: https://www.linkedin.com/in/federico-torrielli/
