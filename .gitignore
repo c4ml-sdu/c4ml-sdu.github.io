@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Local source repositories (published separately on GitHub)
+adinlab.github.io/
+odensenlp.github.io/
+
+# Local source material that is not part of the site build
+sdu_logo-2026-logopakke/
+sdu-photos/
+adinlab-projects.md
+logo_fudm_dk_sort_web_rgb.webp
+c4ml-logo.png
+c4ml-logo.svg
+
+# Build output and caches
+c4ml/_site/
+c4ml/.jekyll-cache/
+c4ml/.sass-cache/
+c4ml/vendor/
+c4ml/.bundle/
+tools/__pycache__/

@@ -1,0 +1,3923 @@
+/* ==========================================================================
+   C4ML — SDU brand layer
+   --------------------------------------------------------------------------
+   An alternative visual identity for the C4ML website, built on the SDU design
+   guide (designguide.sdu.dk/brandguide_en, 2026 edition).
+
+   How it is put together
+   ----------------------
+   This file is a *layer*, not a replacement. It is loaded after main.css and
+   redefines the tokens and components that carry brand meaning. The classic
+   look is preserved byte-for-byte in main-classic.css and can be restored by
+   removing `brand_style: sdu` from _config.yml.
+
+   Brand decisions, with references to the guide
+   ---------------------------------------------
+   01 Logo      Official 2026 English logo, black on light, white on black.
+                Free zone (1x D in height, 2x D in width) is enforced with
+                header padding and explicit whitespace. Never stretched.
+   02 Type      LL Brown Pro regular + bold for display and UI; Lyon Text
+                regular/italic/bold for long-form copy. Both are self-hosted
+                with permission; Arial / Georgia remain the fallbacks.
+   03 Colour    Black + white carry the structure. Sand, rose, light green
+                and yellow form the four research fronts; orange carries the
+                primary button and eyebrow markers. No coloured type anywhere:
+                black type on colour, white type on black.
+   04 Grid      A 12-column measure with hard edges, flush-left type and
+                full-bleed colour bands. The perspective grid informs alignment
+                only and is never drawn.
+   05 Icons     Thin 1.6–1.8px line icons in square frames, never filled
+                shapes, never decorative icon soup.
+   06 Photos    Full-bleed, uncropped-in-spirit photography with white text
+                blocks overlapping the image (the SDU "block system").
+   07 Layout    Square corners, no shadows, no gradients. Colour lives in
+                blocks and in the primary button, never in type. One idea per
+                band.
+   08 Social    A black/white Open Graph card with the white logo centred.
+   10 Campaign  Black bands with white type for the "bite" moments (the
+                founding-groups band, the research thesis band and the
+                footer).
+   ========================================================================== */
+
+/* SDU typefaces, self-hosted with permission (see SDU-STYLE.md).
+   LL Brown Pro sets display and UI; Lyon Text sets long-form copy.
+   Arial and Georgia remain the fallbacks. */
+@font-face {
+  font-family: "LL Brown Pro";
+  src: url("../fonts/brown-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LL Brown Pro";
+  src: url("../fonts/brown-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lyon Text";
+  src: url("../fonts/lyon-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lyon Text";
+  src: url("../fonts/lyon-regular-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lyon Text";
+  src: url("../fonts/lyon-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lyon Text";
+  src: url("../fonts/lyon-bold-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Official SDU palette — web/RGB values from section 03.2 */
+  --sdu-black: #000000;
+  --sdu-white: #ffffff;
+  --sdu-sand: #ddcba4;
+  --sdu-brown: #7a6040;
+  --sdu-orange: #e07e3c;
+  --sdu-rose: #e1bbb4;
+  --sdu-red: #d05a57;
+  --sdu-yellow: #f2c75c;
+  --sdu-green: #789d4a;
+  --sdu-light-green: #aeb862;
+
+  /* Typographic greys are black ink, not new colours */
+  --sdu-ink-70: rgba(0, 0, 0, 0.7);
+  --sdu-ink-55: rgba(0, 0, 0, 0.55);
+  --sdu-paper-70: rgba(255, 255, 255, 0.7);
+  --sdu-paper-55: rgba(255, 255, 255, 0.55);
+
+  /* Remap every C4ML token to the SDU system */
+  --paper: var(--sdu-white);
+  --paper-deep: var(--sdu-white);
+  --surface: var(--sdu-white);
+  --surface-soft: var(--sdu-white);
+  --ink: var(--sdu-black);
+  --ink-soft: var(--sdu-black);
+  --muted: var(--sdu-ink-70);
+  --faint: var(--sdu-ink-55);
+  --line: rgba(0, 0, 0, 0.18);
+  --line-strong: var(--sdu-black);
+
+  --navy: var(--sdu-black);
+  --navy-deep: var(--sdu-black);
+  --green: var(--sdu-black);
+  --green-soft: var(--sdu-sand);
+  --blue: var(--sdu-black);
+  --blue-soft: var(--sdu-sand);
+  --purple: var(--sdu-black);
+  --purple-soft: var(--sdu-sand);
+  --lavender: var(--sdu-black);
+
+  --header-bg: var(--sdu-white);
+  --footer-bg: var(--sdu-black);
+  --footer-ink: var(--sdu-white);
+  --footer-muted: var(--sdu-paper-70);
+
+  --radius: 0;
+  --radius-lg: 0;
+  --shadow-sm: none;
+  --shadow-md: none;
+
+  --font-display: "LL Brown Pro", "LL Brown", "Brown Pro", Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  --font-body: "LL Brown Pro", "LL Brown", "Brown Pro", Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  --font-serif: "Lyon Text", "Lyon Text Web", Georgia, "Times New Roman", Times, serif;
+
+  --ease: cubic-bezier(0.2, 0.6, 0.3, 1);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --band-pad: clamp(3.5rem, 7vw, 6rem);
+  --rule: 1px solid var(--sdu-black);
+}
+
+/* Dark mode is still the SDU palette: black ground, white type, sand blocks
+   keep black type because coloured type is never allowed. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: var(--sdu-black);
+  --paper-deep: var(--sdu-black);
+  --surface: var(--sdu-black);
+  --surface-soft: var(--sdu-black);
+  --ink: var(--sdu-white);
+  --ink-soft: var(--sdu-white);
+  --muted: var(--sdu-paper-70);
+  --faint: var(--sdu-paper-55);
+  --line: rgba(255, 255, 255, 0.24);
+  --line-strong: var(--sdu-white);
+
+  --navy: var(--sdu-white);
+  --navy-deep: var(--sdu-black);
+  --green: var(--sdu-white);
+  --green-soft: var(--sdu-sand);
+  --blue: var(--sdu-white);
+  --blue-soft: var(--sdu-sand);
+  --purple: var(--sdu-white);
+  --purple-soft: var(--sdu-sand);
+
+  --header-bg: var(--sdu-black);
+  --footer-bg: var(--sdu-black);
+  --footer-ink: var(--sdu-white);
+  --footer-muted: var(--sdu-paper-70);
+}
+
+/* --------------------------------------------------------------------------
+   Base type
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.9rem, 6.4vw, 5.9rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  line-height: 1.02;
+}
+
+h3 {
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+h4 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+p {
+  margin-top: 0;
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: currentColor;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+::selection {
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+}
+
+html[data-theme="dark"] ::selection {
+  background: var(--sdu-white);
+  color: var(--sdu-black);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container,
+.container-wide,
+.container-narrow {
+  width: min(1240px, calc(100% - (2 * var(--gutter))));
+  margin: 0 auto;
+}
+
+.container-wide {
+  /* One consistent edge across wide and standard pages (guide 04.2). */
+  width: min(1240px, calc(100% - (2 * var(--gutter))));
+}
+
+.container-narrow {
+  width: min(760px, calc(100% - (2 * var(--gutter))));
+}
+
+[id] {
+  scroll-margin-top: 118px;
+}
+
+.skip-link {
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+  border-radius: 0;
+}
+
+html[data-theme="dark"] .skip-link {
+  background: var(--sdu-white);
+  color: var(--sdu-black);
+}
+
+/* --------------------------------------------------------------------------
+   Header — logo with the prescribed free zone
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: none;
+}
+
+.site-header.is-scrolled {
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .site-header.is-scrolled {
+  box-shadow: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 96px;
+}
+
+/* The lockup is the official logo, never cropped or scaled out of ratio.
+   Header padding gives the free zone: 1x D vertically, 2x D horizontally. */
+.sdu-lockup {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0;
+  text-decoration: none;
+  line-height: 0;
+}
+
+.sdu-lockup .sdu-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.sdu-lockup .sdu-logo-white {
+  display: none;
+}
+
+html[data-theme="dark"] .sdu-lockup .sdu-logo-black {
+  display: none;
+}
+
+html[data-theme="dark"] .sdu-lockup .sdu-logo-white {
+  display: block;
+}
+
+.sdu-divider {
+  display: block;
+  flex: 0 0 auto;
+  width: 1px;
+  height: 32px;
+  margin: 0 32px;
+  background: var(--ink);
+  opacity: 0.24;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: 0 0 auto;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand::after {
+  content: "";
+}
+
+/* The centre's own unit mark, carried alongside the SDU logo. Guide 09.4:
+   units appear together with the SDU logo, ideally in opposite corners. */
+.brand img {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+html[data-theme="dark"] .brand img {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 0.73rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.site-nav {
+  margin-left: auto;
+}
+
+.site-nav ul {
+  gap: 1.9rem;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: none;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.16s var(--ease);
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--ink);
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  transform: scaleX(1);
+}
+
+.site-nav a.active {
+  font-weight: 700;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1.5rem;
+}
+
+.theme-toggle,
+.nav-toggle {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.nav-toggle {
+  padding: 9px;
+}
+
+.theme-toggle:hover,
+.nav-toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.nav-toggle span {
+  background: currentColor;
+  border-radius: 0;
+  height: 1.5px;
+}
+
+html[data-theme="dark"] .brand img {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+}
+
+/* --------------------------------------------------------------------------
+   Shared components
+   -------------------------------------------------------------------------- */
+
+.page-main {
+  overflow: clip;
+}
+
+.section {
+  padding: var(--band-pad) 0;
+}
+
+.section-tight {
+  padding: calc(var(--band-pad) * 0.6) 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.2rem;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  background: currentColor;
+  box-shadow: none;
+}
+
+.eyebrow::before {
+  background: var(--sdu-orange);
+}
+
+.legacy .eyebrow::before,
+.site-footer .eyebrow::before {
+  background: currentColor;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 2.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--ink);
+}
+
+.section-head h2 {
+  max-width: 20ch;
+  margin-bottom: 0;
+}
+
+.section-head p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  padding: 0 0 0.2rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+}
+
+.section-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.section-link:hover {
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.section-link:hover svg {
+  transform: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn:hover {
+  transform: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--sdu-orange);
+  border-color: var(--sdu-black);
+  color: var(--sdu-black);
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background: var(--sdu-black);
+  border-color: var(--sdu-black);
+  color: var(--sdu-white);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn-light {
+  background: var(--sdu-white);
+  border-color: var(--sdu-white);
+  color: var(--sdu-black);
+}
+
+.btn-light:hover {
+  background: transparent;
+  color: var(--sdu-white);
+}
+
+.btn-outline-light {
+  border-color: var(--sdu-white);
+  color: var(--sdu-white);
+}
+
+.btn-outline-light:hover {
+  background: var(--sdu-white);
+  border-color: var(--sdu-white);
+  color: var(--sdu-black);
+}
+
+html[data-theme="dark"] .btn-primary {
+  background: var(--sdu-orange);
+  border-color: var(--sdu-black);
+  color: var(--sdu-black);
+}
+
+html[data-theme="dark"] .btn-primary:hover {
+  background: var(--sdu-white);
+  border-color: var(--sdu-white);
+  color: var(--sdu-black);
+}
+
+/* --------------------------------------------------------------------------
+   Home hero — type + photo with an overlapping white text block
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  padding: clamp(2.5rem, 5vw, 5rem) 0 var(--band-pad);
+  background: var(--paper);
+  isolation: auto;
+}
+
+.hero::before,
+.hero::after {
+  content: none;
+  display: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.hero-copy {
+  max-width: none;
+  padding-bottom: 0.4rem;
+}
+
+.hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.6rem;
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* The official SDU logo carries its own free zone; no extra marker in front. */
+.hero-brand::before {
+  content: none;
+}
+
+.hero h1 {
+  margin: 0 0 1.65rem;
+  font-size: clamp(2.7rem, 5.3vw, 5.1rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.hero h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero h1 .word-green,
+.hero h1 .word-blue,
+.hero h1 .word-purple {
+  color: inherit;
+}
+
+.hero-lead {
+  max-width: 44ch;
+  margin: 0 0 2.2rem;
+  color: var(--ink);
+  font-size: 1.18rem;
+  line-height: 1.5;
+}
+
+.hero-lead strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hero-meta {
+  gap: 1.2rem;
+  margin-top: 2rem;
+  color: var(--faint);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-meta span::before {
+  border-radius: 0;
+  background: currentColor;
+}
+
+.hero-art {
+  position: relative;
+  display: block;
+  place-items: initial;
+  min-height: 0;
+}
+
+.hero-figure {
+  position: relative;
+  margin: 0;
+}
+
+.hero-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: center;
+  background: var(--sdu-sand);
+  filter: saturate(0.9) contrast(1.02);
+}
+
+.hero-plate {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  max-width: 84%;
+  padding: 1rem 1.15rem 1.05rem;
+  background: var(--sdu-white);
+  color: var(--sdu-black);
+}
+
+.hero-plate-label {
+  display: block;
+  margin: 0 0 0.3rem;
+  color: var(--sdu-black);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.hero-plate-meta {
+  display: block;
+  margin: 0;
+  color: var(--sdu-black);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.hero-plate-meta span {
+  display: inline;
+}
+
+/* Legacy orbit markup is hidden whenever the SDU hero is active. */
+.hero-orbit,
+.hero-legend,
+.hero-logo,
+.orbit-dot {
+  display: none;
+}
+
+/* SDU hero: the C4ML mark as an animated unit mark on a flat colour block. */
+.hero-art {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+/* The C4ML mark keeps its own colours and its transparency. It sits directly
+   on the page, with the three research themes as small C4ML-coloured points. */
+.hero-orbit-sdu {
+  display: grid;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  place-items: center;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .hero-orbit-sdu {
+  background: transparent;
+  box-shadow: none;
+}
+
+.hero-orbit-sdu::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 1px dashed var(--ink);
+  border-radius: 50%;
+  opacity: 0.32;
+}
+
+html[data-theme="dark"] .hero-orbit-sdu::before {
+  border-color: var(--sdu-white);
+}
+
+.hero-orbit-sdu::after {
+  content: none;
+}
+
+/* The three points travel slowly along the dashed ring. The track is a
+   composited layer, so the motion stays on fractional pixel positions. */
+.hero-orbit-sdu .orbit-track {
+  position: absolute;
+  inset: 0;
+  animation: orbit-dots-sdu 75s linear infinite;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes orbit-dots-sdu {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+.hero-orbit-sdu .hero-logo {
+  display: block;
+  position: static;
+  width: 78%;
+  height: auto;
+  filter: none;
+  transform-origin: 50% 50%;
+  animation: logo-breathe-sdu 5s ease-in-out infinite alternate;
+}
+
+@keyframes logo-breathe-sdu {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.04);
+  }
+}
+
+.hero-orbit-sdu .orbit-dot,
+html[data-theme="dark"] .hero-orbit-sdu .orbit-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  transform: translate(-50%, -50%);
+  right: auto;
+  bottom: auto;
+}
+
+/* Three points, 120° apart on the dashed ring (radius 44% of the box). */
+.hero-orbit-sdu .orbit-dot.green {
+  top: 6%;
+  left: 50%;
+  background: #2c6b5d;
+}
+
+.hero-orbit-sdu .orbit-dot.blue {
+  top: 72%;
+  left: 88.1%;
+  background: #3f6cae;
+}
+
+.hero-orbit-sdu .orbit-dot.purple {
+  top: 72%;
+  left: 11.9%;
+  background: #655192;
+}
+
+.hero-legend {
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.1rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  white-space: normal;
+}
+
+.hero-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.hero-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.hero-legend .green i {
+  background: #2c6b5d;
+}
+
+.hero-legend .blue i {
+  background: #3f6cae;
+}
+
+.hero-legend .purple i {
+  background: #655192;
+}
+
+/* --------------------------------------------------------------------------
+   At-a-glance / funding — sand band with a black total block
+   -------------------------------------------------------------------------- */
+
+.funding-strip {
+  border-top: 0;
+  border-bottom: 0;
+  background: var(--sdu-sand);
+  color: var(--sdu-black);
+}
+
+.funding-strip-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.15fr) minmax(0, 0.8fr);
+  align-items: stretch;
+}
+
+.funding-cell {
+  display: flex;
+  flex-direction: column;
+  padding: 2.2rem 2rem;
+  border-left: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.funding-cell:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.funding-cell:last-child {
+  padding-right: 0;
+}
+
+.funding-strip .eyebrow,
+.funding-strip .eyebrow::before {
+  color: var(--sdu-black);
+  background-color: var(--sdu-black);
+}
+
+.funding-strip .eyebrow {
+  background-color: transparent;
+  font-size: 0.65rem;
+}
+
+.funding-strip .eyebrow::before {
+  background: var(--sdu-black);
+}
+
+.glance-stats {
+  gap: 0.8rem 2.6rem;
+  margin-top: 0.3rem;
+}
+
+.glance-stat strong {
+  color: var(--sdu-black);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.glance-stat span {
+  color: var(--sdu-black);
+  font-size: 0.72rem;
+}
+
+.funder-chips {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 0.9rem;
+}
+
+.funder-chip-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--sdu-black);
+  border-radius: 0;
+  background: var(--sdu-white);
+}
+
+.funder-chip-tile img {
+  max-width: 100%;
+  max-height: 32px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.funder-chip-mark {
+  color: var(--sdu-black);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.funder-chip-name {
+  color: var(--sdu-black);
+  font-size: 0.66rem;
+  line-height: 1.3;
+}
+
+.funding-figure {
+  color: var(--sdu-black);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.funding-eur {
+  color: var(--sdu-black);
+  opacity: 0.7;
+  font-size: 0.75rem;
+}
+
+.funding-sub {
+  color: var(--sdu-black);
+  opacity: 0.8;
+  font-size: 0.8rem;
+}
+
+.funding-sub span {
+  color: var(--sdu-black);
+  opacity: 0.65;
+  font-size: 0.72rem;
+}
+
+.funding-cell-total {
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+  padding: 2.2rem 2rem;
+  justify-content: flex-start;
+  align-self: stretch;
+}
+
+.funding-cell-total .eyebrow {
+  color: var(--sdu-white);
+  background: transparent;
+}
+
+.funding-cell-total .eyebrow::before {
+  background: var(--sdu-white);
+}
+
+.funding-cell-total .funding-figure {
+  color: var(--sdu-white);
+}
+
+.funding-cell-total .funding-eur,
+.funding-cell-total .funding-sub,
+.funding-cell-total .funding-sub span {
+  color: var(--sdu-white);
+  opacity: 0.7;
+}
+
+.funding-link {
+  color: var(--sdu-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.15rem;
+}
+
+.funding-cell-total:hover .funding-link svg {
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Campus Odense — a colour block with an aerial of the campus
+   -------------------------------------------------------------------------- */
+
+.campus-band {
+  padding: var(--band-pad) 0;
+  border-top: 1px solid var(--sdu-black);
+  border-bottom: 1px solid var(--sdu-black);
+  background: var(--sdu-rose);
+  color: var(--sdu-black);
+}
+
+.campus-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.campus-copy h2 {
+  margin: 0 0 1rem;
+  color: var(--sdu-black);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.campus-copy > p:not(.eyebrow):not(.photo-credit) {
+  max-width: 42ch;
+  margin: 0 0 1.5rem;
+  color: var(--sdu-black);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.campus-band .eyebrow,
+.campus-band .eyebrow::before {
+  color: var(--sdu-black);
+  background-color: var(--sdu-black);
+}
+
+.campus-band .eyebrow {
+  background-color: transparent;
+}
+
+.campus-copy .section-link {
+  color: var(--sdu-black);
+  border-color: var(--sdu-black);
+}
+
+.campus-copy .section-link:hover {
+  background: var(--sdu-black);
+  color: var(--sdu-rose);
+}
+
+.campus-copy .photo-credit {
+  margin: 1.6rem 0 0;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.campus-copy .photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.campus-figure {
+  margin: 0;
+}
+
+.campus-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial photo blocks — SDU's white text block over brand photography
+   -------------------------------------------------------------------------- */
+
+.photo-band {
+  padding: var(--band-pad) 0;
+  background: var(--paper);
+}
+
+.photo-figure {
+  position: relative;
+  margin: 0;
+}
+
+.photo-figure-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: var(--sdu-sand);
+}
+
+.photo-figure-block {
+  position: absolute;
+  left: 0;
+  top: clamp(2rem, 5vw, 3.5rem);
+  width: min(520px, 60%);
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  background: var(--sdu-white);
+  color: var(--sdu-black);
+}
+
+.photo-figure-block .eyebrow,
+.photo-figure-block .eyebrow::before {
+  color: var(--sdu-black);
+  background-color: var(--sdu-black);
+}
+
+.photo-figure-block .eyebrow {
+  margin-bottom: 0.9rem;
+  background-color: transparent;
+}
+
+.photo-figure-statement {
+  margin: 0 0 1.2rem;
+  color: var(--sdu-black);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.photo-figure-block .section-link {
+  color: var(--sdu-black);
+  border-color: var(--sdu-black);
+}
+
+.photo-figure-block .section-link:hover {
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+}
+
+/* --------------------------------------------------------------------------
+   Research thesis — the page's through-line, set as a black type block
+   with a small colour-coded index to the four fronts
+   -------------------------------------------------------------------------- */
+
+.thesis-band {
+  margin: 4rem 0 0;
+  padding: clamp(2rem, 4vw, 3.4rem);
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+}
+
+html[data-theme="dark"] .thesis-band {
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.thesis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.thesis-band .eyebrow {
+  margin-bottom: 1.2rem;
+  color: var(--sdu-white);
+}
+
+.thesis-band .eyebrow::before {
+  background: var(--sdu-orange);
+}
+
+.thesis-quote {
+  max-width: 21ch;
+  margin: 0;
+  color: var(--sdu-white);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.thesis-index {
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.thesis-link {
+  display: grid;
+  grid-template-columns: 10px 2.2rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--sdu-white);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.thesis-link:last-child {
+  border-bottom: 0;
+}
+
+.thesis-link:hover .thesis-name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.thesis-swatch {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.2rem;
+}
+
+.thesis-swatch.sand {
+  background: var(--sdu-sand);
+}
+
+.thesis-swatch.rose {
+  background: var(--sdu-rose);
+}
+
+.thesis-swatch.green {
+  background: var(--sdu-light-green);
+}
+
+.thesis-swatch.yellow {
+  background: var(--sdu-yellow);
+}
+
+.thesis-num {
+  color: var(--sdu-paper-70);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.photo-credit {
+  margin: 1.3rem 0 0;
+  color: rgba(0, 0, 0, 0.6);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.hero-plate .photo-credit {
+  margin-top: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Research fronts — numbered columns, one black rule system
+   -------------------------------------------------------------------------- */
+
+.research-section {
+  background: var(--paper);
+  padding: var(--band-pad) 0;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  counter-reset: research-front;
+}
+
+.research-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2.2rem 1.6rem 0;
+  border: 0;
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  counter-increment: research-front;
+  transition: none;
+}
+
+.research-card:first-child {
+  padding-left: 0;
+}
+
+.research-card:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.research-card::before {
+  content: none;
+  display: none;
+}
+
+.research-card::after {
+  content: "0" counter(research-front);
+  position: absolute;
+  top: 2.3rem;
+  right: 1.6rem;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.research-card:last-child::after {
+  right: 0;
+}
+
+.research-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--ink);
+}
+
+.research-card.green,
+.research-card.blue,
+.research-card.purple,
+.research-card.navy {
+  --accent: var(--ink);
+  --soft: transparent;
+}
+
+.research-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 3rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.research-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.research-card:nth-child(1) .research-icon,
+.pillar:nth-child(1) .pillar-icon {
+  background: var(--sdu-sand);
+}
+
+.research-card:nth-child(2) .research-icon,
+.pillar:nth-child(2) .pillar-icon {
+  background: var(--sdu-rose);
+}
+
+.research-card:nth-child(3) .research-icon,
+.pillar:nth-child(3) .pillar-icon {
+  background: var(--sdu-light-green);
+}
+
+.research-card:nth-child(4) .research-icon,
+.pillar:nth-child(4) .pillar-icon {
+  background: var(--sdu-yellow);
+}
+
+.research-icon,
+.pillar-icon {
+  color: var(--sdu-black);
+  border-color: var(--sdu-black);
+}
+
+.research-num {
+  color: var(--faint);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.research-card h3 {
+  margin-bottom: 0.6rem;
+  max-width: 15ch;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.research-card > p {
+  margin-bottom: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.research-grid-compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* The home page's four fronts are colour blocks: each front owns one of the
+   four SDU accent colours, with black type and a white icon tile. */
+.research-grid-compact {
+  gap: 1px;
+  border: 1px solid var(--sdu-black);
+  background: var(--sdu-black);
+}
+
+.research-grid-compact .research-card {
+  padding: 1.9rem 1.5rem 1.7rem;
+  border: 0;
+  border-radius: 0;
+  color: var(--sdu-black);
+}
+
+.research-grid-compact .research-card:nth-child(1) {
+  background: var(--sdu-sand);
+}
+
+.research-grid-compact .research-card:nth-child(2) {
+  background: var(--sdu-rose);
+}
+
+.research-grid-compact .research-card:nth-child(3) {
+  background: var(--sdu-light-green);
+}
+
+.research-grid-compact .research-card:nth-child(4) {
+  background: var(--sdu-yellow);
+}
+
+.research-grid-compact .research-card .research-icon {
+  background: var(--sdu-white);
+}
+
+.research-grid-compact .research-card h3,
+.research-grid-compact .research-card::after {
+  color: var(--sdu-black);
+}
+
+.research-grid-compact .research-card p {
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.research-grid-compact .research-card:last-child::after {
+  right: 1.5rem;
+}
+
+.research-grid-compact .research-card::before {
+  content: none;
+  display: none;
+}
+
+.research-grid-compact .research-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 2rem;
+  border-radius: 0;
+}
+
+.research-grid-compact .research-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.research-grid-compact .research-card h3 {
+  font-size: 1.1rem;
+}
+
+.research-grid-compact .research-card > p {
+  font-size: 0.84rem;
+}
+
+.research-card-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  align-self: flex-start;
+  padding-bottom: 0.1rem;
+}
+
+.topic-list li {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   Founding groups — black campaign band, white type
+   -------------------------------------------------------------------------- */
+
+.legacy {
+  position: relative;
+  padding: var(--band-pad) 0;
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+  border-top: 0;
+  border-bottom: 0;
+  overflow: visible;
+}
+
+.legacy::before {
+  content: none;
+  display: none;
+  background: none;
+}
+
+.legacy .container {
+  position: relative;
+}
+
+.legacy .eyebrow {
+  color: var(--sdu-white);
+}
+
+.legacy .eyebrow::before {
+  background: var(--sdu-white);
+  box-shadow: none;
+}
+
+.legacy h2 {
+  max-width: 22ch;
+  color: var(--sdu-white);
+}
+
+.legacy-intro {
+  max-width: 60ch;
+  color: var(--sdu-paper-70);
+}
+
+.legacy-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.legacy-card {
+  padding: 2.2rem 2.2rem 2.2rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.legacy-card:last-child {
+  padding: 2.2rem 0 2.2rem 2.2rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.legacy-card-head {
+  gap: 1.2rem;
+  margin-bottom: 1.4rem;
+}
+
+.legacy-logo {
+  width: 64px;
+  height: 64px;
+  padding: 8px;
+  background: var(--sdu-white);
+  object-fit: contain;
+}
+
+.legacy-card h3 {
+  color: var(--sdu-white);
+  font-size: 1.5rem;
+}
+
+.legacy-kicker,
+.legacy-card.green .legacy-kicker,
+.legacy-card.purple .legacy-kicker {
+  color: var(--sdu-paper-70);
+}
+
+.legacy-kicker::before {
+  border-radius: 0;
+}
+
+.legacy-count {
+  color: var(--sdu-paper-70) !important;
+  font-size: 0.78rem !important;
+}
+
+.legacy-count svg {
+  color: var(--sdu-paper-55);
+}
+
+.legacy-card p {
+  color: var(--sdu-paper-70);
+}
+
+.legacy-card a {
+  color: var(--sdu-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.legacy-card a:hover {
+  background: var(--sdu-white);
+  color: var(--sdu-black);
+  border-color: var(--sdu-white);
+}
+
+.legacy-plus,
+.legacy-close {
+  display: none;
+}
+
+.legacy-compact {
+  padding: 3.8rem 0;
+}
+
+html[data-theme="dark"] .legacy,
+html[data-theme="dark"] .cta {
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="dark"] .site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   News cards
+   -------------------------------------------------------------------------- */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.7rem 1.7rem 0 0;
+  border: 0;
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  text-decoration: none;
+  color: inherit;
+  transition: none;
+}
+
+.news-card:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.news-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--ink);
+}
+
+.news-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  order: -1;
+  object-fit: contain;
+  padding: 0.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--sdu-white);
+}
+
+.news-thumb-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--sdu-sand);
+}
+
+.news-thumb-placeholder.placeholder-1,
+.news-thumb-placeholder.placeholder-2 {
+  background: var(--sdu-sand);
+}
+
+.news-thumb-placeholder img {
+  display: none;
+}
+
+.news-thumb-placeholder::after {
+  content: "C4ML";
+  color: var(--sdu-black);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.news-body {
+  padding: 0;
+}
+
+.news-date {
+  margin-bottom: 0.5rem;
+  color: var(--faint);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.news-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.22rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.news-card:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+.news-card p {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Featured publications
+   -------------------------------------------------------------------------- */
+
+.featured-section {
+  background: var(--paper);
+}
+
+.featured-grid {
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.featured-card {
+  padding: 1.8rem 1.8rem 1.8rem 0;
+  border: 0;
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  transition: none;
+}
+
+.featured-card:nth-child(2n) {
+  padding-left: 1.8rem;
+  border-right: 0;
+}
+
+.featured-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.featured-card:hover h3 {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.featured-meta {
+  color: var(--faint);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+
+.featured-year {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.featured-card h3 {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.featured-authors {
+  color: var(--muted);
+}
+
+.featured-foot {
+  border-top: 1px solid var(--line);
+}
+
+.featured-venue {
+  color: var(--faint);
+}
+
+.featured-arrow {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+}
+
+.featured-card:hover .featured-arrow {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   CTA band
+   -------------------------------------------------------------------------- */
+
+.cta {
+  position: relative;
+  padding: var(--band-pad) 0;
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+  overflow: hidden;
+}
+
+.cta h2 {
+  color: var(--sdu-white);
+}
+
+.cta p {
+  color: var(--sdu-paper-70);
+}
+
+.cta-logo {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Inner pages
+   -------------------------------------------------------------------------- */
+
+.page-hero {
+  position: relative;
+  padding: clamp(3.5rem, 7vw, 6rem) 0 2.8rem;
+  border-bottom: 1px solid var(--sdu-black);
+  background: var(--sdu-sand);
+  color: var(--sdu-black);
+}
+
+.page-hero h1,
+.page-hero .page-lead {
+  color: var(--sdu-black);
+}
+
+.page-hero h1 {
+  max-width: 18ch;
+  margin-bottom: 1.4rem;
+  font-size: clamp(2.7rem, 5.4vw, 4.8rem);
+  line-height: 0.94;
+}
+
+.page-lead {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.page-section {
+  padding: calc(var(--band-pad) * 0.72) 0 var(--band-pad);
+}
+
+.page-section > .content-wide > .people-section:first-child {
+  padding-top: 0;
+}
+
+.content-wide {
+  max-width: none;
+}
+
+.prose {
+  max-width: 66ch;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-display);
+}
+
+.prose h2 {
+  margin-top: 2.6rem;
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+}
+
+.prose h3 {
+  margin-top: 2rem;
+}
+
+.prose a {
+  font-weight: 400;
+}
+
+.prose .btn {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+/* Research page */
+
+.research-intro-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.research-intro-grid h2 {
+  margin-bottom: 1.4rem;
+}
+
+.research-intro-grid p {
+  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.question-cards {
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.question-card {
+  padding: 1.4rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+}
+
+.question-card .q-label {
+  margin-bottom: 0.35rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+}
+
+.question-card.green .q-label,
+.question-card.blue .q-label,
+.question-card.purple .q-label {
+  color: var(--ink);
+}
+
+.question-card p {
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.pillar-list {
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 1.8rem;
+  padding: 2.4rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pillar-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+}
+
+.pillar-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.pillar.green,
+.pillar.blue,
+.pillar.purple,
+.pillar.navy {
+  --accent: var(--ink);
+  --soft: transparent;
+}
+
+.pillar h2 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+}
+
+.pillar > div > p {
+  max-width: 80ch;
+  color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.pillar-points {
+  gap: 0.35rem 2rem;
+}
+
+.pillar-points li {
+  padding-left: 1.1rem;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.pillar-points li::before {
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.pillar-papers {
+  border-top: 1px solid var(--line);
+}
+
+.pillar-papers a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-decoration: none;
+}
+
+.pillar-papers a:hover {
+  color: var(--ink);
+  background: var(--sdu-sand);
+  border-color: var(--ink);
+}
+
+.principles-grid {
+  gap: 0 2rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 1.6rem;
+}
+
+.principle {
+  padding: 1.4rem 0;
+  border-top: 0;
+}
+
+.principle h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.principle p {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* --------------------------------------------------------------------------
+   People
+   -------------------------------------------------------------------------- */
+
+.people-section {
+  padding: var(--band-pad) 0;
+}
+
+.people-section + .people-section {
+  border-top: 1px solid var(--ink);
+}
+
+.people-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.people-section-head h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+}
+
+.people-count {
+  color: var(--faint);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.people-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.2rem 1.6rem;
+}
+
+.person-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  transition: none;
+}
+
+.person-card:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.person-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--sdu-sand);
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+}
+
+.person-photo-placeholder {
+  background: var(--sdu-sand);
+}
+
+.person-photo-placeholder span {
+  color: var(--sdu-black);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+}
+
+.person-body {
+  padding: 0.9rem 0 0;
+}
+
+.person-name {
+  margin-bottom: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.person-role,
+.person-areas,
+.person-bio {
+  color: var(--muted);
+}
+
+.person-role {
+  margin-bottom: 0.55rem;
+  font-size: 0.76rem;
+}
+
+.person-areas {
+  font-size: 0.72rem;
+}
+
+.person-bio {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.icon-link {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.icon-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.people-section.alumni .person-photo {
+  filter: grayscale(1);
+  opacity: 0.9;
+}
+
+.people-section.alumni .person-card:hover .person-photo {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.people-note {
+  margin: 3.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+
+.people-note a {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Publications
+   -------------------------------------------------------------------------- */
+
+.pub-hero-stats {
+  color: var(--ink);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pub-hero-stats strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.pub-toolbar {
+  margin: 0 0 2.4rem;
+  padding: 1.3rem 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pub-search {
+  margin-bottom: 1rem;
+}
+
+.pub-search svg {
+  color: var(--ink);
+}
+
+.pub-search input {
+  min-height: 46px;
+  padding: 0.6rem 1rem 0.6rem 2.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.pub-search input::placeholder {
+  color: var(--faint);
+}
+
+.pub-search input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  border-color: var(--ink);
+}
+
+.pub-filter-row {
+  gap: 0.5rem;
+}
+
+.pub-filter-label {
+  color: var(--ink);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+}
+
+.pub-chip {
+  padding: 0.32rem 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.74rem;
+}
+
+.pub-chip:hover {
+  background: var(--sdu-sand);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pub-chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.pub-chip:focus-visible {
+  outline: 2px solid currentColor;
+}
+
+.pub-clear {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.pub-count {
+  color: var(--faint);
+  font-size: 0.72rem;
+}
+
+.pub-count strong {
+  color: var(--ink);
+}
+
+.pub-year-group {
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--ink);
+}
+
+.pub-year-label {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.pub-entry {
+  padding: 0 0 1.4rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pub-title {
+  margin-bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.pub-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pub-title a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.pub-featured {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+}
+
+.pub-authors {
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.pub-venue {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.pub-tag {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.pub-abstract summary {
+  color: var(--ink);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pub-abstract p {
+  border-left: 2px solid var(--ink);
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+}
+
+.pub-empty {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--muted);
+  font-family: var(--font-serif);
+}
+
+/* --------------------------------------------------------------------------
+   News page and posts
+   -------------------------------------------------------------------------- */
+
+.news-page-list {
+  border-top: 1px solid var(--ink);
+}
+
+.news-page-item {
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr) 44px;
+  gap: 2rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.news-page-item:first-child {
+  border-top: 0;
+}
+
+.news-page-thumb {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--sdu-white);
+}
+
+.news-page-item h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1.4rem;
+  line-height: 1.12;
+}
+
+.news-page-item:hover h2 {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.news-page-item p {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.news-page-arrow {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+}
+
+.news-page-item:hover .news-page-arrow {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.post-page {
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(4rem, 8vw, 7rem);
+}
+
+.post-back {
+  margin-bottom: 2rem;
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.1rem;
+}
+
+.post-back:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.post-header {
+  max-width: 880px;
+  margin-bottom: 2.4rem;
+}
+
+.post-header h1 {
+  max-width: none;
+  margin-bottom: 1.2rem;
+  font-size: clamp(2.4rem, 4.6vw, 3.9rem);
+  line-height: 0.96;
+}
+
+.post-meta {
+  color: var(--faint);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.post-image {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  margin-bottom: 2.6rem;
+  background: var(--sdu-sand);
+}
+
+.post-content {
+  max-width: 66ch;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+.post-content h2,
+.post-content h3 {
+  font-family: var(--font-display);
+}
+
+.post-content h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+}
+
+.post-content img {
+  border-radius: 0;
+}
+
+.post-content ul,
+.prose ul {
+  padding-left: 1.15rem;
+  list-style: square;
+}
+
+.post-content li::marker,
+.prose li::marker {
+  color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Projects, funding and output
+   -------------------------------------------------------------------------- */
+
+.projects-completed,
+.projects-funding,
+.output-section {
+  margin-top: 4.5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.projects-grid {
+  gap: 0 2rem;
+}
+
+.project-card {
+  padding: 1.8rem 1.8rem 1.8rem 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  transition: none;
+}
+
+.project-card:nth-child(2n) {
+  padding-left: 1.8rem;
+  border-right: 0;
+}
+
+.project-card:hover {
+  transform: none;
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.project-badge {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+.project-card h3 {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.project-card h3 a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.project-status {
+  color: var(--faint);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.project-funder {
+  color: var(--ink);
+}
+
+.project-meta {
+  color: var(--faint);
+}
+
+.project-card > p:not(.project-meta):not(.project-funder) {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.project-details {
+  border-top: 1px solid var(--line);
+}
+
+.project-details summary {
+  color: var(--ink);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-details p {
+  color: var(--muted);
+  font-family: var(--font-serif);
+}
+
+.funding-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.funding-summary-card {
+  padding: 1.6rem;
+  border: 0;
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.funding-summary-card:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.funding-summary-card.total {
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+  padding: 1.6rem;
+  align-self: stretch;
+}
+
+.funding-summary-card.total .funding-summary-label,
+.funding-summary-card.total .funding-summary-value,
+.funding-summary-card.total .funding-summary-meta {
+  color: var(--sdu-white);
+}
+
+.funding-summary-label {
+  color: var(--ink);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+}
+
+.funding-summary-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.funding-summary-meta {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.funding-partners {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.partner-logo,
+.partner-mark,
+.funder-logo-tile,
+.funder-tile {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--sdu-white);
+  box-shadow: none;
+}
+
+.resource-card {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.resource-card:hover {
+  transform: none;
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.partner,
+.partner-mark,
+.funder-mark {
+  color: var(--sdu-black);
+  font-weight: 400;
+}
+
+.funder-card {
+  padding: 1.4rem 1.4rem 1.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.funder-card:nth-child(2n) {
+  padding-left: 1.4rem;
+  border-right: 0;
+}
+
+.funding-history {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--sdu-sand);
+  color: var(--sdu-black);
+}
+
+.funding-history p,
+.funding-history strong,
+.funding-history .eyebrow {
+  color: var(--sdu-black);
+}
+
+.funding-history .eyebrow::before {
+  background: var(--sdu-black);
+}
+
+.funding-note {
+  color: var(--faint);
+}
+
+.output-card {
+  padding: 1.6rem 1.6rem 1.6rem 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.output-card:nth-child(2n) {
+  padding-left: 1.6rem;
+  border-right: 0;
+}
+
+.output-card h3 {
+  font-size: 1.25rem;
+}
+
+.output-card > p:not(.output-kicker) {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.output-links a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-decoration: none;
+}
+
+.output-count {
+  color: var(--ink) !important;
+}
+
+.output-kicker {
+  color: var(--faint);
+}
+
+/* --------------------------------------------------------------------------
+   Students and contact
+   -------------------------------------------------------------------------- */
+
+.student-grid,
+.vacancy-grid {
+  gap: 0 2rem;
+}
+
+.student-panel,
+.vacancy-panel {
+  padding: 2rem 2rem 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.vacancy-panel {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.student-empty {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--sdu-sand);
+  color: var(--sdu-black);
+}
+
+.student-empty p,
+.student-empty strong {
+  color: var(--sdu-black);
+}
+
+.student-list li {
+  color: var(--ink);
+}
+
+.student-list li::before {
+  border-radius: 0;
+  background: currentColor;
+}
+
+.student-note {
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+}
+
+.supervisor-grid {
+  gap: 0 1.6rem;
+}
+
+.supervisor-card {
+  padding: 1.4rem 1.4rem 1.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+}
+
+.supervisor-card:nth-child(3n) {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.supervisor-card a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.student-phd,
+.student-vacancy,
+.vacancy-contact {
+  padding: 2.2rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--sdu-sand);
+  color: var(--sdu-black);
+  box-shadow: none;
+}
+
+.student-phd h2,
+.student-vacancy h2,
+.vacancy-contact h2 {
+  color: var(--sdu-black);
+}
+
+.student-phd p:not(.eyebrow),
+.student-vacancy p:not(.eyebrow),
+.vacancy-contact p:not(.eyebrow) {
+  color: var(--sdu-black);
+}
+
+.contact-card {
+  padding: 1.6rem 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+}
+
+.contact-line {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-line h3 {
+  color: var(--faint);
+}
+
+.contact-line svg {
+  color: var(--ink);
+}
+
+.contact-line a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-decoration: none;
+}
+
+.contact-photo img {
+  border: 0;
+  border-radius: 0;
+}
+
+.lead {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+}
+
+.lead a {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Footer — black band, white logo, opposite corner from the header
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: 0;
+  padding: clamp(2.8rem, 5vw, 4rem) 0 2.25rem;
+  background: var(--sdu-black);
+  color: var(--sdu-white);
+  border-top: 0;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.6fr);
+  gap: 3rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.footer-brand img {
+  display: block;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.4));
+}
+
+.footer-name {
+  margin: 0 0 0.35rem;
+  color: var(--sdu-white);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.footer-note {
+  margin: 0;
+  color: var(--sdu-paper-70);
+  font-size: 0.82rem;
+}
+
+.footer-groups {
+  margin: 0.6rem 0 0;
+  color: var(--sdu-paper-70);
+  font-size: 0.78rem;
+}
+
+.footer-groups a {
+  color: var(--sdu-white);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.footer-groups a:hover {
+  color: var(--sdu-black);
+  background: var(--sdu-white);
+}
+
+.footer-groups span {
+  opacity: 0.6;
+}
+
+.footer-heading {
+  margin: 0 0 1rem;
+  color: var(--sdu-white);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.footer-col ul {
+  gap: 0.55rem;
+}
+
+.footer-col a {
+  color: var(--sdu-paper-70);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: var(--sdu-white);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--sdu-white);
+  color: var(--sdu-paper-70);
+  font-size: 0.72rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-sdu {
+  display: inline-flex;
+  align-items: center;
+  opacity: 1;
+  padding: 14px 0 14px 14px;
+}
+
+.footer-sdu img {
+  width: auto;
+  height: 56px;
+}
+
+.footer-sdu:hover {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Motion — the identity is still; only underline/hover states move
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *,
+  .hero-art {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .research-grid,
+  .research-grid-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .research-card:nth-child(2) {
+    border-right: 0;
+  }
+
+  .research-card:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .research-card:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .research-card:nth-child(3) {
+    border-top: 1px solid var(--ink);
+  }
+
+  .research-card:nth-child(4) {
+    border-top: 1px solid var(--ink);
+  }
+
+  .research-card:nth-child(2)::after,
+  .research-card:nth-child(4)::after {
+    right: 0;
+  }
+}
+
+@media (max-width: 1080px) {
+  .header-inner {
+    min-height: 88px;
+  }
+
+  .sdu-lockup .sdu-logo {
+    height: 40px;
+  }
+
+  .sdu-divider {
+    height: 30px;
+    margin: 0 30px;
+  }
+
+  .site-nav ul {
+    gap: 1.4rem;
+  }
+
+  .hero-grid {
+    gap: 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.9rem, 7vw, 5rem);
+  }
+
+  .people-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .funder-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    position: sticky;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    min-height: 72px;
+    padding: 0.8rem 0;
+    gap: 0.6rem 0;
+  }
+
+  .sdu-lockup .sdu-logo {
+    height: 34px;
+  }
+
+  .sdu-divider {
+    height: 26px;
+    margin: 0 26px;
+  }
+
+  .brand-name {
+    font-size: 1.2rem;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+    order: 5;
+    margin-left: 0;
+    padding: 0 0 0.6rem;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .site-nav a {
+    padding: 0.6rem 0;
+    font-size: 1rem;
+  }
+
+  .site-nav a::after {
+    display: none;
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .header-controls {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-copy {
+    max-width: none;
+  }
+
+  .hero-art {
+    order: 2;
+  }
+
+  .hero-photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-plate {
+    max-width: 70%;
+  }
+
+  .funding-strip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-cell {
+    padding: 1.6rem 0;
+    border-left: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.35);
+  }
+
+  .funding-cell:first-child {
+    border-top: 0;
+  }
+
+  .funding-cell-total {
+    padding: 1.8rem;
+  }
+
+  .research-grid,
+  .research-grid-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-card,
+  .news-card:last-child {
+    padding: 1.6rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .news-card:last-child {
+    border-bottom: 0;
+  }
+
+  .news-thumb {
+    max-width: 520px;
+  }
+
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card,
+  .featured-card:nth-child(2n) {
+    padding: 1.6rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .featured-card:last-child {
+    border-bottom: 0;
+  }
+
+  .section-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 0.9rem;
+  }
+
+  .section-link {
+    justify-self: start;
+  }
+
+  .research-intro-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .campus-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .thesis-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .thesis-quote {
+    max-width: 24ch;
+  }
+
+  .photo-figure-block {
+    width: min(420px, 52%);
+  }
+
+  .pillar {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .pub-year-group {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .pub-year-label {
+    position: static;
+    font-size: 1.6rem;
+  }
+
+  .news-page-item {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .news-page-arrow {
+    display: none;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .student-phd,
+  .student-vacancy,
+  .vacancy-contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --gutter: 1.5rem;
+    --band-pad: 3rem;
+  }
+
+  body {
+    font-size: 16.5px;
+  }
+
+  .header-inner {
+    gap: 0.5rem 0;
+    min-height: 68px;
+    padding: 0.65rem 0;
+  }
+
+  .sdu-lockup .sdu-logo {
+    height: 30px;
+  }
+
+  .sdu-divider {
+    height: 22px;
+    margin: 0 23px;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .footer-brand {
+    gap: 0.85rem;
+  }
+
+  .footer-brand img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .theme-toggle,
+  .nav-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 10.5vw, 3.2rem);
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+  }
+
+  .hero-plate {
+    max-width: 88%;
+    padding: 0.8rem 0.9rem;
+  }
+
+  .hero-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .research-grid,
+  .research-grid-compact {
+    grid-template-columns: 1fr;
+  }
+
+  .research-card,
+  .research-card:first-child,
+  .research-card:last-child,
+  .research-grid-compact .research-card {
+    padding: 1.8rem 0;
+    border-right: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .research-card:first-child {
+    border-top: 0;
+  }
+
+  .research-card:nth-child(3),
+  .research-card:nth-child(4) {
+    border-top: 1px solid var(--ink);
+  }
+
+  .research-card::after {
+    top: 1.9rem;
+    right: 0;
+  }
+
+  .research-icon {
+    margin-bottom: 1.8rem;
+  }
+
+  .legacy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legacy-card,
+  .legacy-card:last-child {
+    padding: 1.8rem 0;
+    border-left: 0;
+  }
+
+  .legacy-card:last-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .people-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .person-card {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .person-photo {
+    aspect-ratio: 1 / 1;
+    height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid var(--ink);
+  }
+
+  .person-body {
+    padding: 0.2rem 0 0 0.9rem;
+  }
+
+  .person-bio {
+    display: none;
+  }
+
+  .photo-figure-img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-figure-block {
+    position: static;
+    width: auto;
+    padding: 1.3rem;
+    background: var(--sdu-white);
+    color: var(--sdu-black);
+  }
+
+  .photo-figure-block .photo-credit {
+    margin-top: 1rem;
+  }
+
+  .news-page-item {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 1.4rem 0;
+  }
+
+  .news-page-thumb {
+    aspect-ratio: 16 / 8;
+  }
+
+  .post-header {
+    max-width: none;
+  }
+
+  .post-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .pub-toolbar {
+    padding: 1rem 0;
+  }
+
+  .projects-grid,
+  .projects-grid-2,
+  .funding-grid,
+  .output-grid,
+  .student-grid,
+  .vacancy-grid,
+  .supervisor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card,
+  .project-card:nth-child(2n),
+  .funder-card,
+  .funder-card:nth-child(2n),
+  .output-card,
+  .output-card:nth-child(2n),
+  .supervisor-card,
+  .supervisor-card:nth-child(3n),
+  .student-panel,
+  .vacancy-panel {
+    padding: 1.5rem 0;
+    border-right: 0;
+  }
+
+  .funding-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .funding-summary-card,
+  .funding-summary-card:last-child {
+    padding: 1.4rem 0;
+    border-right: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .funding-summary-card:first-child {
+    border-top: 0;
+  }
+
+  .funding-summary-card.total {
+    padding: 1.4rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .footer-sdu {
+    align-self: flex-end;
+    padding: 0;
+    margin-right: 1rem;
+  }
+
+  .footer-sdu img {
+    height: 50px;
+  }
+}
+
+/* The colour-block research fronts keep equal inner padding and 1px rules in
+   every responsive layout, so the blocks read as one continuous field. */
+.research-grid-compact .research-card h3 {
+  min-height: 2.2em;
+}
+
+@media (max-width: 1180px) {
+  .research-grid-compact .research-card:nth-child(n) {
+    padding: 1.9rem 1.5rem 1.7rem;
+    border: 0;
+  }
+
+  .research-grid-compact .research-card:nth-child(2)::after,
+  .research-grid-compact .research-card:nth-child(4)::after {
+    right: 1.5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .research-grid-compact .research-card:nth-child(n) {
+    padding: 1.7rem 1.4rem;
+    border: 0;
+  }
+
+  .research-grid-compact .research-card:nth-child(n)::after {
+    top: 1.8rem;
+    right: 1.4rem;
+  }
+
+  .research-grid-compact .research-card h3 {
+    min-height: 0;
+  }
+}
+
+/* Stacked hero: centre the C4ML block under the copy on tablet and phone. */
+@media (max-width: 900px) {
+  .hero-art {
+    align-items: center;
+  }
+
+  .hero-orbit-sdu {
+    width: min(100%, 520px);
+  }
+
+  .hero-legend {
+    justify-content: center;
+  }
+}

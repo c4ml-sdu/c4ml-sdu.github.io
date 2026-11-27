@@ -1,0 +1,259 @@
+---
+layout: default
+---
+{% assign current_researchers = 0 %}
+{% assign faculty_count = 0 %}
+{% for section in site.data.people.sections %}
+  {% assign current_researchers = current_researchers | plus: section.members.size %}
+  {% if section.title == "Faculty" %}
+    {% assign faculty_count = section.members.size %}
+  {% endif %}
+{% endfor %}
+{% assign total_publications = 0 %}
+{% for lab in site.data.labs %}
+  {% assign total_publications = total_publications | plus: lab.publications %}
+{% endfor %}
+{% assign adin = site.data.labs | where: "key", "adin" | first %}
+{% assign onlp = site.data.labs | where: "key", "onlp" | first %}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-brand">
+        <img class="hero-sdu hero-sdu-light" src="{{ '/assets/images/sdu-logo-black.png' | relative_url }}" alt="University of Southern Denmark" />
+        <img class="hero-sdu hero-sdu-dark" src="{{ '/assets/images/sdu-logo-white.png' | relative_url }}" alt="" aria-hidden="true" />
+        <span>SDU Centre for Machine Learning</span>
+      </div>
+      <h1>
+        <span class="word-purple">Adaptive.</span>
+        <span class="word-blue">Language-aware.</span>
+        <span class="word-green">Trustworthy.</span>
+      </h1>
+      <p class="hero-lead">
+        Machine learning that keeps learning, understands language, and stays safe
+        in the real world.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">
+          Explore our projects
+          {% include icon.html name="arrow-right" %}
+        </a>
+        <a class="btn btn-ghost" href="{{ '/people/' | relative_url }}">Meet our people</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      {% if site.brand_style == 'sdu' %}
+      <div class="hero-orbit hero-orbit-sdu">
+        <img class="hero-logo" src="{{ '/assets/images/c4ml-logo.svg' | relative_url }}" alt="C4ML logo" width="1440" height="1500" fetchpriority="high" />
+        <span class="orbit-track" aria-hidden="true">
+          <span class="orbit-dot green"></span>
+          <span class="orbit-dot blue"></span>
+          <span class="orbit-dot purple"></span>
+        </span>
+      </div>
+      <div class="hero-legend">
+        <span class="purple"><i></i>Adaptive intelligence</span>
+        <span class="blue"><i></i>Language &amp; models</span>
+        <span class="green"><i></i>Safety &amp; trust</span>
+      </div>
+      {% else %}
+      <div class="hero-orbit">
+        <img class="hero-logo" src="{{ '/assets/images/c4ml-logo.svg' | relative_url }}" alt="C4ML logo" width="1440" height="1500" />
+        <span class="orbit-dot green" aria-hidden="true"></span>
+        <span class="orbit-dot blue" aria-hidden="true"></span>
+        <span class="orbit-dot purple" aria-hidden="true"></span>
+      </div>
+      <div class="hero-legend" aria-hidden="true">
+        <span class="p"><i></i>Adaptive intelligence</span>
+        <span class="b"><i></i>Language &amp; models</span>
+        <span class="g"><i></i>Safety &amp; trust</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% assign funding = site.data.funding %}
+{% assign funding_projects = funding.current.project_count | plus: funding.historic.project_count %}
+<section class="funding-strip" aria-label="The centre at a glance and funding">
+  <div class="container funding-strip-grid">
+    <div class="funding-cell funding-cell-glance">
+      <p class="eyebrow">At a glance</p>
+      <div class="glance-stats">
+        <span class="glance-stat"><strong>{{ faculty_count }}</strong><span>faculty members</span></span>
+        <span class="glance-stat"><strong>{{ current_researchers }}</strong><span>researchers</span></span>
+        <span class="glance-stat"><strong>{{ total_publications }}</strong><span>publications</span></span>
+      </div>
+    </div>
+
+    <div class="funding-cell">
+      <p class="eyebrow">Funding bodies</p>
+      <div class="funder-chips">
+        {% for partner in funding.partners %}
+        <span class="funder-chip">
+          <span class="funder-chip-tile">
+            {% if partner.logo %}
+              <img src="{{ partner.logo | relative_url }}" alt="{{ partner.logo_alt | default: partner.name }}" loading="lazy" />
+            {% else %}
+              <span class="funder-chip-mark">{{ partner.mark | default: partner.name | slice: 0, 3 | upcase }}</span>
+            {% endif %}
+          </span>
+          <span class="funder-chip-name">{{ partner.name }}</span>
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <a class="funding-cell funding-cell-total" href="{{ '/projects/' | relative_url }}#funding">
+      <p class="eyebrow">Total funding</p>
+      <p class="funding-figure">{{ funding.total.total_dkk_short }}</p>
+      <p class="funding-eur">≈ {{ funding.total.total_eur_short }}</p>
+      <p class="funding-sub">{{ funding_projects }} projects since 2022<br /><span>Includes completed grants</span></p>
+      <span class="funding-link">Funding record {% include icon.html name="arrow-right" %}</span>
+    </a>
+  </div>
+</section>
+
+<section class="section research-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Four research fronts.</h2>
+      </div>
+      <a class="section-link" href="{{ '/research/' | relative_url }}">
+        Research directions {% include icon.html name="arrow-up-right" %}
+      </a>
+    </div>
+
+    <div class="research-grid research-grid-compact">
+      <article class="research-card green">
+        <span class="research-icon">{% include icon.html name="activity" %}</span>
+        <h3>Adaptive intelligence</h3>
+        <p>Agents that keep learning after deployment.</p>
+      </article>
+
+      <article class="research-card blue">
+        <span class="research-icon">{% include icon.html name="language" %}</span>
+        <h3>Language &amp; foundation models</h3>
+        <p>Open language technology for Danish and multilingual use.</p>
+      </article>
+
+      <article class="research-card purple">
+        <span class="research-icon">{% include icon.html name="shield" %}</span>
+        <h3>Safety &amp; interpretability</h3>
+        <p>Understanding what models represent and whether to trust them.</p>
+      </article>
+
+      <article class="research-card navy">
+        <span class="research-icon">{% include icon.html name="cpu" %}</span>
+        <h3>Efficient learning</h3>
+        <p>Models that fit real hardware and real organisations.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{%- if site.brand_style == 'sdu' %}
+<section class="photo-band" aria-label="Human–machine learning">
+  <div class="container">
+    <figure class="photo-figure">
+      <img class="photo-figure-img" src="{{ '/assets/images/sdu/photo-human-machine.webp' | relative_url }}" alt="A human hand reaching toward a robotic hand in SDU's robotics laboratory" width="1600" height="900" loading="lazy" />
+      <figcaption class="photo-figure-block">
+        <p class="eyebrow">Human–machine learning</p>
+        <p class="photo-figure-statement">Systems that learn alongside people.</p>
+        <a class="section-link" href="{{ '/projects/' | relative_url }}">See our projects {% include icon.html name="arrow-up-right" %}</a>
+        <p class="photo-credit">Photo: Lasse Bech Martinussen / SDU</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+{%- endif %}
+
+<section class="legacy legacy-compact" aria-label="Founding groups">
+  <div class="container">
+    <p class="eyebrow">Founding groups</p>
+
+    <div class="legacy-grid">
+      <article class="legacy-card green">
+        <div class="legacy-card-head">
+          <img class="legacy-logo" src="{{ adin.logo | relative_url }}" alt="{{ adin.logo_alt }}" width="56" height="56" loading="lazy" />
+          <div>
+            <h3>{{ adin.name }}</h3>
+            <p class="legacy-count">{% include icon.html name="book" %}<strong>{{ adin.publications }}</strong> publications</p>
+          </div>
+        </div>
+        <div class="legacy-links">
+          <a href="{{ adin.website }}" target="_blank" rel="noopener">Lab website {% include icon.html name="arrow-up-right" %}</a>
+          <a href="{{ adin.publications_url }}" target="_blank" rel="noopener">Publications {% include icon.html name="arrow-up-right" %}</a>
+          <a href="{{ adin.repositories_url }}" target="_blank" rel="noopener">Repositories {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </article>
+
+      <div class="legacy-plus" aria-hidden="true">+</div>
+
+      <article class="legacy-card purple">
+        <div class="legacy-card-head">
+          <img class="legacy-logo" src="{{ onlp.logo | relative_url }}" alt="{{ onlp.logo_alt }}" width="56" height="56" loading="lazy" />
+          <div>
+            <h3>{{ onlp.name }}</h3>
+            <p class="legacy-count">{% include icon.html name="book" %}<strong>{{ onlp.publications }}</strong> publications</p>
+          </div>
+        </div>
+        <div class="legacy-links">
+          <a href="{{ onlp.website }}" target="_blank" rel="noopener">Lab website {% include icon.html name="arrow-up-right" %}</a>
+          <a href="{{ onlp.publications_url }}" target="_blank" rel="noopener">Publications {% include icon.html name="arrow-up-right" %}</a>
+          <a href="{{ onlp.repositories_url }}" target="_blank" rel="noopener">Repositories {% include icon.html name="arrow-up-right" %}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{%- if site.brand_style == 'sdu' %}
+<section class="campus-band" aria-label="Campus Odense">
+  <div class="container campus-grid">
+    <div class="campus-copy">
+      <h2>Campus Odense.</h2>
+      <p>C4ML is based at IMADA on SDU’s Odense campus, where mathematics, computer science and machine learning share one connected campus with the rest of the university.</p>
+      <a class="section-link" href="https://www.sdu.dk/en/om-sdu/sdu-campusser/odense" target="_blank" rel="noopener">Visit SDU Odense {% include icon.html name="arrow-up-right" %}</a>
+      <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Luftfoto_SDU_Odense.jpg" target="_blank" rel="noopener">Mantabi</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped)</p>
+    </div>
+    <figure class="campus-figure">
+      <img src="{{ '/assets/images/sdu/campus-odense.webp' | relative_url }}" alt="Aerial view of SDU’s Odense campus, with its red-brick buildings set among trees and ponds" width="1200" height="800" loading="lazy" />
+    </figure>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Latest news</h2>
+      </div>
+      <a class="section-link" href="{{ '/news/' | relative_url }}">
+        All news {% include icon.html name="arrow-up-right" %}
+      </a>
+    </div>
+
+    <div class="news-grid">
+      {% for post in site.posts limit: 3 %}
+      <a class="news-card" href="{{ post.url | relative_url }}">
+        {% if post.image %}
+          <img class="news-thumb" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy" />
+        {% else %}
+          <span class="news-thumb news-thumb-placeholder placeholder-{{ forloop.index | modulo: 3 }}">
+            <img src="{{ '/assets/images/favicon-96.png' | relative_url }}" alt="" />
+          </span>
+        {% endif %}
+        <div class="news-body">
+          <span class="news-date">{{ post.date | date: "%d %b %Y" }}</span>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 110 }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

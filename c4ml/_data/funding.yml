@@ -1,0 +1,74 @@
+# Funding summary. ADIN Lab figures come from the ADIN projects/funding document.
+# OdenseNLP figures cover DFM (Danish Foundation Models grant) and MIST (NNF RECRUIT).
+partners:
+  - name: "Novo Nordisk Foundation"
+    mark: "NNF"
+    logo: "/assets/images/funders/nnf.png"
+    logo_alt: "Novo Nordisk Foundation"
+    status: "Current and historic"
+    detail: "NERD grant for DevRL, the Start Package, and the RECRUIT grant for MIST"
+  - name: "Independent Research Fund Denmark"
+    mark: "DFF"
+    logo: "/assets/images/funders/dff.webp"
+    logo_alt: "Independent Research Fund Denmark"
+    status: "Current"
+    detail: "Four ongoing grants across DFF Thematic and RP1"
+  - name: "Carlsberg Foundation"
+    mark: "CF"
+    logo: "/assets/images/funders/carlsberg.png"
+    logo_alt: "Carlsberg Foundation"
+    status: "Historic"
+    detail: "Semper Ardens Accelerate — Imaginary World Models"
+  - name: "Danish Ministry of Science, Higher Education and Digital Affairs"
+    mark: "DM"
+    logo: "/assets/images/funders/dm-full.webp"
+    logo_alt: "Danish Ministry of Science, Higher Education and Digital Affairs"
+    logo_wide: true
+    status: "Current"
+    detail: "Danish Foundation Models — DKK 51.2M over 3 years"
+
+current:
+  total_dkk: "DKK 98,622,416"
+  total_eur: "EUR 13,194,517"
+  total_dkk_short: "DKK 98.6M"
+  total_eur_short: "EUR 13.19M"
+  project_count: 7
+  note: "ADIN Lab projects plus DFM and MIST (OdenseNLP)."
+  funders:
+    - name: "Novo Nordisk Foundation"
+      detail: "NERD grant for DevRL and RECRUIT grant for MIST"
+      logo: "/assets/images/funders/nnf.png"
+      logo_alt: "Novo Nordisk Foundation"
+    - name: "Independent Research Fund Denmark"
+      detail: "Four ongoing grants across DFF Thematic and RP1"
+      mark: "DFF"
+      logo: "/assets/images/funders/dff.webp"
+      logo_alt: "Independent Research Fund Denmark"
+    - name: "Danish Ministry of Science, Higher Education and Digital Affairs"
+      detail: "Danish Foundation Models — DKK 51.2M over 3 years"
+      mark: "DM"
+      logo: "/assets/images/funders/dm-full.webp"
+      logo_wide: true
+      logo_alt: "Danish Ministry of Science, Higher Education and Digital Affairs"
+
+historic:
+  total_dkk: "DKK 9,463,000"
+  total_eur: "EUR 1,266,038"
+  total_dkk_short: "DKK 9.5M"
+  project_count: 2
+  funders:
+    - name: "Carlsberg Foundation"
+      detail: "Semper Ardens Accelerate — Imaginary World Models"
+      mark: "CF"
+      logo: "/assets/images/funders/carlsberg.png"
+      logo_alt: "Carlsberg Foundation"
+    - name: "Novo Nordisk Foundation"
+      detail: "Start Package — Uncertainty-Aware Learning for Adaptive Systems"
+      logo: "/assets/images/funders/nnf.png"
+      logo_alt: "Novo Nordisk Foundation"
+
+total:
+  total_dkk: "DKK 108,085,416"
+  total_eur: "EUR 14,460,555"
+  total_dkk_short: "DKK 108.1M"
+  total_eur_short: "EUR 14.46M"

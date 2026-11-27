@@ -1,0 +1,23 @@
+# The two founding groups of C4ML. Publication counts are maintained here
+# because the publication databases themselves live on the group websites.
+# Counts: ADIN Lab from _bibliography/papers.bib (69 entries, Nov 2026);
+# OdenseNLP from _data/publications.yml (30 entries, Nov 2026).
+- key: adin
+  name: "Adaptive Intelligence Lab"
+  short_name: "ADIN Lab"
+  logo: "/assets/images/labs/adinlab.webp"
+  logo_alt: "ADIN Lab logo"
+  publications: 69
+  website: "https://adinlab.github.io"
+  publications_url: "https://adinlab.github.io/publications/"
+  repositories_url: "https://github.com/adinlab"
+
+- key: onlp
+  name: "OdenseNLP"
+  short_name: "OdenseNLP"
+  logo: "/assets/images/labs/odensenlp.webp"
+  logo_alt: "OdenseNLP logo"
+  publications: 30
+  website: "https://odensenlp.github.io"
+  publications_url: "https://odensenlp.github.io/publications/"
+  repositories_url: "https://github.com/schneiderkamplab"

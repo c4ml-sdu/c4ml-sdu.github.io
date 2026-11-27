@@ -1,0 +1,47 @@
+<header class="site-header">
+  <div class="container header-inner">
+    {% if site.brand_style == 'sdu' %}
+    <a class="sdu-lockup" href="https://www.sdu.dk/en" target="_blank" rel="noopener" aria-label="University of Southern Denmark">
+      <img class="sdu-logo sdu-logo-black" src="{{ '/assets/images/sdu/sdu-logo-en.svg' | relative_url }}" alt="University of Southern Denmark" width="91" height="44" />
+      <img class="sdu-logo sdu-logo-white" src="{{ '/assets/images/sdu/sdu-logo-en-white.svg' | relative_url }}" alt="" aria-hidden="true" width="91" height="44" />
+    </a>
+    <span class="sdu-divider" aria-hidden="true"></span>
+    {% endif %}
+
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="C4ML home">
+      <img src="{{ '/assets/images/c4ml-logo.svg' | relative_url }}" alt="" width="1440" height="1500" />
+      <span class="brand-text">
+        <span class="brand-name">C4ML</span>
+        <span class="brand-sub">{% if site.brand_style == 'sdu' %}Centre for Machine Learning{% else %}SDU Centre for Machine Learning{% endif %}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul>
+        {% for item in site.data.navigation %}
+          {% assign is_active = false %}
+          {% if page.url == item.url %}
+            {% assign is_active = true %}
+          {% elsif item.url != '/' and page.url contains item.url %}
+            {% assign is_active = true %}
+          {% elsif item.url == '/news/' and page.collection == 'posts' %}
+            {% assign is_active = true %}
+          {% endif %}
+          <li>
+            <a href="{{ item.url | relative_url }}" {% if is_active %}class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme">
+        {% include icon.html name="moon" %}
+        {% include icon.html name="sun" %}
+      </button>
+    </div>
+  </div>
+</header>

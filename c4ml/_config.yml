@@ -1,0 +1,30 @@
+title: "SDU Centre for Machine Learning"
+short_title: "C4ML"
+
+# Visual identity: "sdu" loads the SDU design-guide layer
+# (assets/css/sdu.css). Set to "classic" (or remove) to return to the original
+# C4ML palette; the original stylesheet is preserved as main-classic.css.
+brand_style: sdu
+description: "The SDU Centre for Machine Learning (C4ML) at the University of Southern Denmark brings together the Adaptive Intelligence Lab and OdenseNLP."
+url: ""
+baseurl: ""
+timezone: Europe/Copenhagen
+permalink: pretty
+markdown: kramdown
+lang: en
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /news/:year/:month/:day/:title/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - SDU-STYLE.md
+  - vendor
+  - .bundle

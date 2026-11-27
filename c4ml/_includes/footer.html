@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="{{ '/assets/images/c4ml-logo.svg' | relative_url }}" alt="" width="1440" height="1500" />
+      <div>
+        <p class="footer-name">SDU Centre for Machine Learning</p>
+        <p class="footer-note">University of Southern Denmark · IMADA</p>
+        <p class="footer-groups">
+          <a href="https://adinlab.github.io" target="_blank" rel="noopener">ADIN Lab</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://odensenlp.github.io" target="_blank" rel="noopener">OdenseNLP</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-heading">Explore</p>
+      <ul>
+        <li><a href="{{ '/people/' | relative_url }}">People</a></li>
+        <li><a href="{{ '/research/' | relative_url }}">Research</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}#funding">Funding</a></li>
+        <li><a href="{{ '/news/' | relative_url }}">News</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {{ "now" | date: "%Y" }} SDU Centre for Machine Learning · IMADA · Campusvej 55, 5230 Odense M, Denmark</p>
+    <a class="footer-sdu" href="https://www.sdu.dk/en" target="_blank" rel="noopener">
+      {% if site.brand_style == 'sdu' %}
+      <img src="{{ '/assets/images/sdu/sdu-logo-en-white.svg' | relative_url }}" alt="University of Southern Denmark" width="115" height="56" />
+      {% else %}
+      <img src="{{ '/assets/images/sdu-logo-white-full.png' | relative_url }}" alt="University of Southern Denmark" />
+      {% endif %}
+    </a>
+  </div>
+</footer>
