@@ -39,52 +39,51 @@
                 footer).
    ========================================================================== */
 
-/* SDU typefaces, self-hosted with permission (see SDU-STYLE.md).
-   LL Brown Pro sets display and UI; Lyon Text sets long-form copy.
-   Arial and Georgia remain the fallbacks. */
+/* Typefaces: Inter (sans) and Source Serif 4 (long-form), both SIL OFL,
+   self-hosted. Arial and Georgia remain the fallbacks. */
 @font-face {
-  font-family: "LL Brown Pro";
-  src: url("../fonts/brown-regular.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("../fonts/inter-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "LL Brown Pro";
-  src: url("../fonts/brown-bold.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("../fonts/inter-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Lyon Text";
-  src: url("../fonts/lyon-regular.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("../fonts/sourceserif-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Lyon Text";
-  src: url("../fonts/lyon-regular-italic.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("../fonts/sourceserif-regular-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Lyon Text";
-  src: url("../fonts/lyon-bold.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("../fonts/sourceserif-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Lyon Text";
-  src: url("../fonts/lyon-bold-italic.woff2") format("woff2");
+  font-family: "Source Serif 4";
+  src: url("../fonts/sourceserif-bold-italic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -94,14 +93,14 @@
   /* Official SDU palette — web/RGB values from section 03.2 */
   --sdu-black: #000000;
   --sdu-white: #ffffff;
-  --sdu-sand: #ddcba4;
-  --sdu-brown: #7a6040;
-  --sdu-orange: #e07e3c;
-  --sdu-rose: #e1bbb4;
-  --sdu-red: #d05a57;
-  --sdu-yellow: #f2c75c;
-  --sdu-green: #789d4a;
-  --sdu-light-green: #aeb862;
+  --sdu-sand: #cfe3e0;
+  --sdu-brown: #0f5964;
+  --sdu-orange: #e2553f;
+  --sdu-rose: #f3cbbf;
+  --sdu-red: #c8102e;
+  --sdu-yellow: #f2c94c;
+  --sdu-green: #3f8f8a;
+  --sdu-light-green: #8cc7c0;
 
   /* Typographic greys are black ink, not new colours */
   --sdu-ink-70: rgba(0, 0, 0, 0.7);
@@ -141,9 +140,9 @@
   --shadow-sm: none;
   --shadow-md: none;
 
-  --font-display: "LL Brown Pro", "LL Brown", "Brown Pro", Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
-  --font-body: "LL Brown Pro", "LL Brown", "Brown Pro", Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
-  --font-serif: "Lyon Text", "Lyon Text Web", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Inter", Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  --font-body: "Inter", Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", Times, serif;
 
   --ease: cubic-bezier(0.2, 0.6, 0.3, 1);
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
