@@ -24,8 +24,9 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
           working-directory: c4ml
-      - uses: actions/configure-pages@v5
-      - run: bundle exec jekyll build --destination _site
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: bundle exec jekyll build --destination _site --baseurl "${{ steps.pages.outputs.base_path }}"
         working-directory: c4ml
         env:
           JEKYLL_ENV: production
