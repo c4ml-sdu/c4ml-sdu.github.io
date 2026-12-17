@@ -126,10 +126,15 @@ sections:
     role: Postdoc
     section: Postdocs & research staff
     bio: ''
-    areas: []
+    areas:
+    - Reinforcement learning
+    - Game theory
     email: maddila@imada.sdu.dk
     links:
       webpage: https://prasannamaddila.github.io/
+      scholar: https://scholar.google.com/citations?user=DgGgfB8AAAAJ
+      linkedin: https://www.linkedin.com/in/prasanna-maddila/
+      orcid: https://orcid.org/0000-0003-0049-1746
     image: /assets/images/people/siva-sri-prasanna-maddila.webp
     affiliation: University of Southern Denmark (SDU)
   - name: Muhammad Rajabinasab

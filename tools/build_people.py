@@ -183,7 +183,13 @@ ADIN_PEOPLE = [
         "section": "Postdocs & research staff",
         "image": "SivaPrasannaMaddila.jpg",
         "email": "maddila@imada.sdu.dk",
-        "links": {"webpage": "https://prasannamaddila.github.io/"},
+        "areas": ["Reinforcement learning", "Game theory"],
+        "links": {
+            "webpage": "https://prasannamaddila.github.io/",
+            "scholar": "https://scholar.google.com/citations?user=DgGgfB8AAAAJ",
+            "linkedin": "https://www.linkedin.com/in/prasanna-maddila/",
+            "orcid": "https://orcid.org/0000-0003-0049-1746",
+        },
     },
     {
         "name": "Magnus Boock",
