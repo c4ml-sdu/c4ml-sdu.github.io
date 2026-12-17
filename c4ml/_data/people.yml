@@ -122,6 +122,16 @@ sections:
       github: https://github.com/notna07
       scholar: https://scholar.google.dk/citations?user=JbJfhegAAAAJ&hl=da
       linkedin: https://dk.linkedin.com/in/a-lautrup
+  - name: Siva Sri Prasanna Maddila
+    role: Postdoc
+    section: Postdocs & research staff
+    bio: ''
+    areas: []
+    email: maddila@imada.sdu.dk
+    links:
+      webpage: https://prasannamaddila.github.io/
+    image: /assets/images/people/siva-sri-prasanna-maddila.webp
+    affiliation: University of Southern Denmark (SDU)
   - name: Muhammad Rajabinasab
     role: Postdoc
     section: Postdocs & research staff

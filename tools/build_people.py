@@ -95,6 +95,7 @@ ADIN_IMAGE_NAMES = {
     "MertCelikok.jpg": "mustafa-mert-celikok.jpg",
     "SaiGanesh.jpg": "sai-ganesh-nagarajan.jpg",
     "JacobEgebjerg.jpg": "jacob-egebjerg.jpg",
+    "SivaPrasannaMaddila.jpg": "siva-sri-prasanna-maddila.jpg",
     "MagnusBoock.jpg": "magnus-boock.jpg",
     "RobinFaier.jpg": "robin-faier.jpg",
     "AskMadsen.jpg": "ask-madsen.jpg",
@@ -175,6 +176,14 @@ ADIN_PEOPLE = [
         "areas": ["Reinforcement learning", "Sequential decision-making"],
         "email": "jegebjerg@imada.sdu.dk",
         "links": {"scholar": "https://scholar.google.com/citations?user=0K-7XMAAAAAJ"},
+    },
+    {
+        "name": "Siva Sri Prasanna Maddila",
+        "role": "Postdoc",
+        "section": "Postdocs & research staff",
+        "image": "SivaPrasannaMaddila.jpg",
+        "email": "maddila@imada.sdu.dk",
+        "links": {"webpage": "https://prasannamaddila.github.io/"},
     },
     {
         "name": "Magnus Boock",
